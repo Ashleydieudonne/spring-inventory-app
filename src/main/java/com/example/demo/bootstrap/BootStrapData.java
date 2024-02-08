@@ -44,6 +44,8 @@ public class BootStrapData implements CommandLineRunner {
             pool.setCompanyName("Amazon");
             pool.setName("Pool Top");
             pool.setInv(0);
+            pool.setMinInv(0);
+            pool.setMaxInv(150);
             pool.setPrice(80.0);
             pool.setId(100L);
             outsourcedPartRepository.save(pool);
@@ -52,22 +54,44 @@ public class BootStrapData implements CommandLineRunner {
             tableTennis.setCompanyName("Amazon");
             tableTennis.setName("Table Tennis Top");
             tableTennis.setInv(15);
+            tableTennis.setMinInv(0);
+            tableTennis.setMaxInv(150);
             tableTennis.setPrice(80.0);
             tableTennis.setId(101L);
             outsourcedPartRepository.save(tableTennis);
 
             OutsourcedPart chess= new OutsourcedPart();
             chess.setCompanyName("Amazon");
-            chess.setName("Chess Top");chess.setInv(15);
-            chess.setPrice(60.0);chess.setId(102L);
+            chess.setName("Chess Top");
+            chess.setInv(15);
+            chess.setMinInv(0);
+            chess.setMaxInv(150);
+            chess.setPrice(60.0);
+            chess.setId(102L);
             outsourcedPartRepository.save(chess);
 
             OutsourcedPart hockey= new OutsourcedPart();
             hockey.setCompanyName("Amazon");
             hockey.setName("Glide Hockey Top");
-            hockey.setInv(15);hockey.setPrice(120.0);
+            hockey.setInv(15);
+            hockey.setMinInv(0);
+            hockey.setMaxInv(150);
+            hockey.setPrice(120.0);
             hockey.setId(103L);
-            outsourcedPartRepository.save(hockey);}
+            outsourcedPartRepository.save(hockey);
+
+            OutsourcedPart foosball= new OutsourcedPart();
+            foosball.setCompanyName("Amazon");
+            foosball.setName("Glide Hockey Top");
+            foosball.setInv(15);
+            foosball.setMinInv(0);
+            foosball.setMaxInv(150);
+            foosball.setPrice(120.0);
+            foosball.setId(103L);
+            outsourcedPartRepository.save(foosball);
+
+
+        }
 
         /*OutsourcedPart thePart=null;
         List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();

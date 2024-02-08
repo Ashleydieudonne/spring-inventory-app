@@ -19,3 +19,14 @@ F.  Add a “Buy Now” button to your product list. Your “Buy Now” button m
   •  Display a message that indicates the success or failure of a purchase. 
 - I created four files: partpurchasefailures.html, partpurchasesuccess.html, productpurchasefailures.html, and productpurchasesuccess.html
 that display messages verifying whether a purchase was successful or not
+G.  Modify the parts to track maximum and minimum inventory by doing the following:
+  •  Add additional fields to the part entity for maximum and minimum inventory.
+- I add two new variables minInv & maxInv lines: 33-39 Getters & Setters on lines: 95-107, file: Part in domain folder
+  •  Modify the sample inventory to include the maximum and minimum fields.
+- lines: 57-58, 67-68, 77-78, 87-88, 97-98 file: BootStrapData 
+  •  Add to the InhousePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.
+- lines: 24-29, file: InhousePartForm.html & lines: 25-30 file: OutsourcedPartForm.html
+  •  Rename the file the persistent storage is saved to.
+- Renamed the database file in my user directory and renamed it in line: 6, file: application.properties
+  •  Modify the code to enforce that the inventory is between or at the minimum and maximum value.
+- I utilized @Min & @Max to enforce the inventory requirements I set lines: 33 & 37, file: Part in domain folder
