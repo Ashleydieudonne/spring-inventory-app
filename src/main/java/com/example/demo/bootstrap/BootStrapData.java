@@ -43,7 +43,7 @@ public class BootStrapData implements CommandLineRunner {
             OutsourcedPart pool= new OutsourcedPart();
             pool.setCompanyName("Amazon");
             pool.setName("Pool Top");
-            pool.setInv(15);
+            pool.setInv(0);
             pool.setPrice(80.0);
             pool.setId(100L);
             outsourcedPartRepository.save(pool);

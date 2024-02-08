@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Purchase Successful</title>
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        function displaySuccessMessage() {
+            alert('Purchase Was Successful!');
+            window.location.href = /*[[@{/mainscreen}]]*/ '/';
+        }
+        displaySuccessMessage();
+        /*]]>*/
+    </script>
+</head>
+<body>
+
+</body>
+</html>
