@@ -58,3 +58,7 @@ its inventory if it is then removed (lines: 170 - 176).
 I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.
 -
 - You can find the tests I added on lines: 106 - 140 in PartTest Class for my maxInv and minInv fields
+
+J.  Remove the class files for any unused validators in order to clean your code.
+-
+- I deleted the DeletePartValidator because it had 0 usages 
