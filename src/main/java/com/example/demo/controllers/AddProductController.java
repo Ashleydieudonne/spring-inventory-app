@@ -169,7 +169,6 @@ public class AddProductController {
       //  Product product1=new Product();
         Part removedPart = partService.findById(theID);
 
-
         removedPart.setInv(removedPart.getInv() + 1);
         partService.save(removedPart);
 

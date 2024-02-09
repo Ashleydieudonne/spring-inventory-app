@@ -34,7 +34,7 @@ public abstract class Part implements Serializable {
     @Column(nullable = false, columnDefinition = "int default 0")
     int minInv;
 
-    @Min(value = 0, message = "Inventory value must be positive")
+
     @Column(nullable = false, columnDefinition = "int default 0")
     int maxInv;
 

@@ -43,7 +43,7 @@ public class BootStrapData implements CommandLineRunner {
             OutsourcedPart choc= new OutsourcedPart();
             choc.setCompanyName("Whole Foods");
             choc.setName("Chocolate Chips");
-            choc.setInv(1);
+            choc.setInv(15);
             choc.setMinInv(0);
             choc.setMaxInv(150);
             choc.setPrice(3.25);
