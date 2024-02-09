@@ -136,6 +136,14 @@ public class AddProductController {
     public String associatePart(@Valid @RequestParam("partID") int theID, Model theModel){
     //    theModel.addAttribute("product", product);
     //    Product product1=new Product();
+
+        Part associatedPart = partService.findById(theID);
+
+        // Decrement the inventory of the associated part
+        if (associatedPart.getInv() > 0) {
+            associatedPart.setInv(associatedPart.getInv() - 1);
+            partService.save(associatedPart);}
+
         if (product1.getName()==null) {
             return "saveproductscreen";
         }
@@ -159,7 +167,13 @@ public class AddProductController {
     public String removePart(@RequestParam("partID") int theID, Model theModel){
         theModel.addAttribute("product", product);
       //  Product product1=new Product();
-        product1.getParts().remove(partService.findById(theID));
+        Part removedPart = partService.findById(theID);
+
+
+        removedPart.setInv(removedPart.getInv() + 1);
+        partService.save(removedPart);
+
+        product1.getParts().remove(removedPart);
         partService.findById(theID).getProducts().remove(product1);
         ProductService productService = context.getBean(ProductServiceImpl.class);
         productService.save(product1);

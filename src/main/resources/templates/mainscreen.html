@@ -11,7 +11,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
 
-    <title>Joe's Gaming Table Store</title>
+    <title>Frozen Yogurt Shop</title>
 
     <style>
         body {
@@ -21,13 +21,13 @@
     </style>
 
 </head>
-<body style="background-color: lightblue;">
+<body style="background-color: lightyellow;">
 
 <div class="container">
-    <h1>Joe's Gaming Table Store</h1>
+    <h1>MY FRO-YO SHOP</h1>
     <a th:href="@{/about}" class="btn btn-primary btn-sm mb-3">About Us</a>
     <hr>
-    <h2>Game Tops</h2>
+    <h2>TOPPINGS</h2>
     <form th:action="@{/mainscreen}">
         Filter: <input type="text" name="partkeyword" id="partkeyword" size="50" th:value="${partkeyword}" required />
         &nbsp;
@@ -55,12 +55,12 @@
             <td><a th:href="@{/showPartFormForUpdate(partID=${tempPart.id})}" class="btn btn-primary btn-sm mb-3">Update</a>
                 <a th:href="@{/deletepart(partID=${tempPart.id})}" class="btn btn-primary btn-sm mb-3"
                    onclick="if(!(confirm('Are you sure you want to delete this part?')))return false">Delete</a>
-                <a th:href="@{/partpurchasesuccess(partID=${tempPart.id})}" class="btn btn-primary btn-sm mb-3">Buy Now</a>
+
             </td>
         </tr>
         </tbody>
     </table>
-    <h2>Tables</h2>
+    <h2>FLAVOURS</h2>
     <form th:action="@{/mainscreen}">
         Filter: <input type="text" name="productkeyword" id="productkeyword" size="50" th:value="${productkeyword}" required />
         &nbsp;

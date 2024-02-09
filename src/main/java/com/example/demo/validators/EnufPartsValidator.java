@@ -20,25 +20,41 @@ public class EnufPartsValidator implements ConstraintValidator<ValidEnufParts, P
     @Autowired
     private ApplicationContext context;
     public static  ApplicationContext myContext;
-    @Override
-    public void initialize(ValidEnufParts constraintAnnotation) {
-        ConstraintValidator.super.initialize(constraintAnnotation);
-    }
 
     @Override
     public boolean isValid(Product product, ConstraintValidatorContext constraintValidatorContext) {
-        if(context==null) return true;
-        if(context!=null)myContext=context;
-        ProductService repo = myContext.getBean(ProductServiceImpl.class);
-        if (product.getId() != 0) {
-            Product myProduct = repo.findById((int) product.getId());
-            for (Part p : myProduct.getParts()) {
-                if (p.getInv()<(product.getInv()-myProduct.getInv()))return false;
-            }
+        if (context == null) {
             return true;
         }
-        else{
-                return true;
+        if (context != null) {
+            myContext = context;
+        }
+
+        ProductService repo = myContext.getBean(ProductServiceImpl.class);
+
+        if (product.getId() != 0) {
+            Product myProduct = repo.findById((int) product.getId());
+
+            for (Part p : myProduct.getParts()) {
+                if (p.getInv() < (product.getInv() - myProduct.getInv())) {
+                    return false;
+                }
             }
+
+            for (Part part : myProduct.getParts()) {
+                if (part.getInv() - 1 < part.getMinInv()) {
+                    // The condition checks if adding the new product would cause an associated part to fall below its minimum inventory
+                    return false;
+                }
+            }
+
+            return true;
+        } else {
+            return true;
+        }
     }
+
+
+
+
 }

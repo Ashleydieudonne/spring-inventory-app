@@ -39,56 +39,56 @@ public class BootStrapData implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        if(partRepository.count()==0){
-            OutsourcedPart pool= new OutsourcedPart();
-            pool.setCompanyName("Amazon");
-            pool.setName("Pool Top");
-            pool.setInv(0);
-            pool.setMinInv(0);
-            pool.setMaxInv(150);
-            pool.setPrice(80.0);
-            pool.setId(100L);
-            outsourcedPartRepository.save(pool);
+        if(outsourcedPartRepository.count()==0){
+            OutsourcedPart choc= new OutsourcedPart();
+            choc.setCompanyName("Whole Foods");
+            choc.setName("Chocolate Chips");
+            choc.setInv(1);
+            choc.setMinInv(0);
+            choc.setMaxInv(150);
+            choc.setPrice(3.25);
+            choc.setId(100L);
+            outsourcedPartRepository.save(choc);
 
-            OutsourcedPart tableTennis= new OutsourcedPart();
-            tableTennis.setCompanyName("Amazon");
-            tableTennis.setName("Table Tennis Top");
-            tableTennis.setInv(15);
-            tableTennis.setMinInv(0);
-            tableTennis.setMaxInv(150);
-            tableTennis.setPrice(80.0);
-            tableTennis.setId(101L);
-            outsourcedPartRepository.save(tableTennis);
+            OutsourcedPart banana= new OutsourcedPart();
+            banana.setCompanyName("Whole Foods");
+            banana.setName("Sliced Bananas");
+            banana.setInv(15);
+            banana.setMinInv(0);
+            banana.setMaxInv(150);
+            banana.setPrice(3.25);
+            banana.setId(101L);
+            outsourcedPartRepository.save(banana);
 
-            OutsourcedPart chess= new OutsourcedPart();
-            chess.setCompanyName("Amazon");
-            chess.setName("Chess Top");
-            chess.setInv(15);
-            chess.setMinInv(0);
-            chess.setMaxInv(150);
-            chess.setPrice(60.0);
-            chess.setId(102L);
-            outsourcedPartRepository.save(chess);
+            OutsourcedPart sprinkles= new OutsourcedPart();
+            sprinkles.setCompanyName("Whole Foods");
+            sprinkles.setName("Sprinkles");
+            sprinkles.setInv(15);
+            sprinkles.setMinInv(0);
+            sprinkles.setMaxInv(150);
+            sprinkles.setPrice(3.25);
+            sprinkles.setId(102L);
+            outsourcedPartRepository.save(sprinkles);
 
-            OutsourcedPart hockey= new OutsourcedPart();
-            hockey.setCompanyName("Amazon");
-            hockey.setName("Glide Hockey Top");
-            hockey.setInv(15);
-            hockey.setMinInv(0);
-            hockey.setMaxInv(150);
-            hockey.setPrice(120.0);
-            hockey.setId(103L);
-            outsourcedPartRepository.save(hockey);
+            OutsourcedPart caramel= new OutsourcedPart();
+            caramel.setCompanyName("Whole Foods");
+            caramel.setName("Caramel Drizzle");
+            caramel.setInv(15);
+            caramel.setMinInv(0);
+            caramel.setMaxInv(150);
+            caramel.setPrice(3.25);
+            caramel.setId(103L);
+            outsourcedPartRepository.save(caramel);
 
-            OutsourcedPart foosball= new OutsourcedPart();
-            foosball.setCompanyName("Amazon");
-            foosball.setName("Glide Hockey Top");
-            foosball.setInv(15);
-            foosball.setMinInv(0);
-            foosball.setMaxInv(150);
-            foosball.setPrice(120.0);
-            foosball.setId(103L);
-            outsourcedPartRepository.save(foosball);
+            OutsourcedPart cookies= new OutsourcedPart();
+            cookies.setCompanyName("Whole Foods");
+            cookies.setName("Cookies");
+            cookies.setInv(15);
+            cookies.setMinInv(0);
+            cookies.setMaxInv(150);
+            cookies.setPrice(3.25);
+            cookies.setId(104L);
+            outsourcedPartRepository.save(cookies);
 
 
         }
@@ -109,16 +109,16 @@ public class BootStrapData implements CommandLineRunner {
         }
 
         if(productRepository.count()==0){
-            Product steel= new Product("Steel",1000.0,15);
-            Product wood= new Product("Wood",800.0,15);
-            Product stone= new Product("Stone",1000.0,15);
-            Product acrylic= new Product("Acrylic",600.0,15);
-            Product glass= new Product("Glass",800.0,15);
-            productRepository.save(steel);
-            productRepository.save(wood);
-            productRepository.save(stone);
-            productRepository.save(acrylic);
-            productRepository.save(glass);}
+            Product birthday= new Product("Birthday Cake",10.0,15);
+            Product mint= new Product("Mint Chocolate Chip",10.0,15);
+            Product split= new Product("Banana Split",10.0,15);
+            Product coffee= new Product("Coffee",10.0,15);
+            Product oreo= new Product("Oreo",10.0,15);
+            productRepository.save(birthday);
+            productRepository.save(mint);
+            productRepository.save(split);
+            productRepository.save(coffee);
+            productRepository.save(oreo);}
 
 
 

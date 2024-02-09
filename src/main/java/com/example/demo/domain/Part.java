@@ -25,16 +25,16 @@ public abstract class Part implements Serializable {
     @GeneratedValue(strategy = GenerationType.AUTO)
     long id;
     String name;
-    @Min(value = 0, message = "Price value must be positive")
+    @Min(value = -1, message = "Price value must be positive")
     double price;
-    @Min(value = 0, message = "Inventory value must be positive")
+    @Min(value = -1, message = "Inventory value must be positive")
     int inv;
 
-    @Min(value = 0, message = "Minimum inventory must be at least 0")
+
     @Column(nullable = false, columnDefinition = "int default 0")
     int minInv;
 
-    @Max(value = 170, message = "Maximum inventory can't exceed 170")
+    @Min(value = 0, message = "Inventory value must be positive")
     @Column(nullable = false, columnDefinition = "int default 0")
     int maxInv;
 
@@ -121,6 +121,11 @@ public abstract class Part implements Serializable {
     public String toString(){
         return this.name;
     }
+
+
+    public boolean invCheck() {
+        return this.inv <= this.maxInv && this.inv >= this.minInv;
+    }
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -136,3 +141,5 @@ public abstract class Part implements Serializable {
         return (int) (id ^ (id >>> 32));
     }
 }
+
+
