@@ -42,7 +42,7 @@ public class EnufPartsValidator implements ConstraintValidator<ValidEnufParts, P
             }
 
             for (Part part : myProduct.getParts()) {
-                if (part.getInv() - 1 < part.getMinInv()) {
+                if (part.getInv() < part.getMinInv()) {
                     // The condition checks if adding the new product would cause an associated part to fall below its minimum inventory
                     return false;
                 }

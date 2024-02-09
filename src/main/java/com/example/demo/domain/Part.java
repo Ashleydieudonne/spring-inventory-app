@@ -25,9 +25,9 @@ public abstract class Part implements Serializable {
     @GeneratedValue(strategy = GenerationType.AUTO)
     long id;
     String name;
-    @Min(value = -1, message = "Price value must be positive")
+    @Min(value = 0, message = "Price value must be positive")
     double price;
-    @Min(value = -1, message = "Inventory value must be positive")
+    @Min(value = 0, message = "Inventory value must be positive")
     int inv;
 
 
